@@ -1,16 +1,18 @@
 package com.redhat.kafka.shipment.event;
 
+import java.io.Serializable;
 import java.util.Date;
 
-public class OrderEvent {
+public class OrderEvent implements Serializable {
 
     public enum EventType {
         ORDER_CREATED, ORDER_READY;
     }
 
+    private String id;
+    private String orderName;
     private Date timestamp;
     private EventType eventType;
-    private String id;
 
 
     public Date getTimestamp() {
@@ -35,6 +37,18 @@ public class OrderEvent {
 
     public void setId(String id) {
         this.id = id;
+    }
+
+    public String getOrderName() {
+        return orderName;
+    }
+
+    public void setOrderName(String orderName) {
+        this.orderName = orderName;
+    }
+
+    public String toString() {
+        return "OrderEvent: " + id + "-" + eventType + "-" + timestamp;
     }
 
 }
