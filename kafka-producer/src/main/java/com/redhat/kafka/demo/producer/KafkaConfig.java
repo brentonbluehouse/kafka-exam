@@ -4,8 +4,11 @@ import java.util.Properties;
 
 public class KafkaConfig {
 
-    private static final String BROKER_LIST = "localhost:9092,localhost:9093,localhost:9094";
-    private static final String SCHEMA_REGISTRY_CONFLUENT_URL = "http://localhost:8081";
+    private static final String BROKER_LIST =
+            System.getenv("kafka.broker.list") != null? System.getenv("kafka.broker.list") :"localhost:9092,localhost:9093,localhost:9094";
+    private static final String SCHEMA_REGISTRY_CONFLUENT_URL =
+            System.getenv("confluent.schema.registry") != null? System.getenv("confluent.schema.registry"):"http://localhost:8081";
+
 
     public static Properties stringProducer() {
         Properties producerProperties = new Properties();

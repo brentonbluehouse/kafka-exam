@@ -1,7 +1,6 @@
 package com.redhat.kafka.order.producer;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.redhat.kafka.demo.producer.serializer.json.CustomData;
 import com.redhat.kafka.order.event.OrderEvent;
 import org.apache.kafka.common.serialization.Serializer;
 

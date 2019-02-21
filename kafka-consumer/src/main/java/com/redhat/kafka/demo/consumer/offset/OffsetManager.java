@@ -19,7 +19,6 @@ public class OffsetManager {
             prop = new Properties();
             prop.load(input);
         } catch (IOException ex) {
-            ex.printStackTrace();
         } finally {
             if (input != null) {
                 try {
