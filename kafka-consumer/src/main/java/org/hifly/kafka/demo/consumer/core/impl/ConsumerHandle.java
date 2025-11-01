@@ -12,7 +12,7 @@ import org.hifly.kafka.demo.consumer.core.ConsumerRecordUtil;
 
 public class ConsumerHandle<K,V> extends AbstractConsumerHandle<K,V> {
 
-    private List<String> valueStore;
+    private final List<String> valueStore;
     private Map<TopicPartition, OffsetAndMetadata> offsets;
 
     public ConsumerHandle(List<String> valueStore) {
@@ -37,6 +37,11 @@ public class ConsumerHandle<K,V> extends AbstractConsumerHandle<K,V> {
                 //store next offset to commit
                 offsets.put(new TopicPartition(record.topic(), record.partition()), new OffsetAndMetadata(record.offset() + 1, "null"));
         }
+    }
+
+    @Override
+    public void process(ConsumerRecords<K, V> consumerRecords, String groupId) {
+        this.process(consumerRecords, groupId, null);
     }
 
 }
