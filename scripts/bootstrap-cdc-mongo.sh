@@ -6,8 +6,8 @@ sh scripts/tear-down-cdc-mongo.sh
 echo "Starting kafka docker containers..."
 docker-compose -f cdc-debezium-mongo/docker-compose.yml --env-file .env up -d
 
-echo "Wait 30 seconds..."
-sleep 30
+echo "Wait 20 seconds..."
+sleep 20
 
 echo "Create roles for mongo CDC..."
 
@@ -36,7 +36,7 @@ db.createUser({
 
 EOF
 
-sleep 5
+sleep 3
 
 echo "Insert a record in outbox-->loans..."
 
@@ -64,7 +64,8 @@ use outbox
 db.loans.find().pretty();
 EOF
 
-sleep 5
+
+sleep 3
 
 echo "Installing mongo debezium..."
 curl -X POST -H Accept:application/json -H Content-Type:application/json http://localhost:8083/connectors/ -d @cdc-debezium-mongo/config/debezium-source-mongo.json
